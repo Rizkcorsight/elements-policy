@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Build the Elements privacy-policy site (English authoritative + condensed locale pages).
+"""Build the store-access disclosure from its localized purchase text.
 
-English root = full policy. Locale pages = condensed convenience translations
-(uniform template), each carrying the "English controls" note + trademark.
-Run with no args to (re)build index.html. If translations.json exists, also
-writes every <locale>/index.html.
+The authoritative privacy policy and full language pages are maintained as
+static HTML. The legacy templates below are retained for older checkouts.
 """
 import html, json, os, pathlib, re
 
@@ -264,6 +262,8 @@ def build_store_access():
 
 
 if __name__ == "__main__":
-    build_english()
-    build_locales()
+    # Newer policy pages contain the full disclosures and are maintained as static files.
+    if not (ROOT / "privacy" / "locales.json").exists():
+        build_english()
+        build_locales()
     build_store_access()
